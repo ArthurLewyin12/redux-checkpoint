@@ -1,0 +1,267 @@
+/* Colors: notebook paper, dark ink, blue for the buttons, green for the done tasks, red for delete */
+:root {
+  --paper: #f4f1ea;
+  --white: #ffffff;
+  --ink: #1d1c1a;
+  --muted: #6b665d;
+  --line: #ddd7cb;
+  --blue: #24479a;
+  --green: #2e6b4c;
+  --red: #b3261e;
+}
+
+body {
+  margin: 0;
+  font-family: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.page {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+}
+
+/* ----- Header ----- */
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 20px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--ink);
+}
+
+.header h1 {
+  margin: 0;
+  font-family: "Zilla Slab", Georgia, serif;
+  font-size: 48px;
+  line-height: 1;
+}
+
+.header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ----- Add task ----- */
+
+.add-task {
+  margin: 28px 0 32px;
+}
+
+.add-task label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.add-row {
+  display: flex;
+  gap: 8px;
+}
+
+input {
+  font: inherit;
+  color: inherit;
+}
+
+.add-row input,
+.edit-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.add-row input:focus,
+.edit-form input:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: -1px;
+  border-color: var(--blue);
+}
+
+.add-row input[aria-invalid="true"] {
+  border-color: var(--red);
+}
+
+.error {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--red);
+}
+
+/* ----- Buttons ----- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--blue);
+  border: 1px solid var(--blue);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #1b3778;
+}
+
+.button.small {
+  padding: 7px 12px;
+  font-size: 14px;
+}
+
+.button.secondary {
+  color: var(--ink);
+  background: transparent;
+  border-color: var(--line);
+}
+
+.button.secondary:hover {
+  background: var(--white);
+}
+
+.icon-button {
+  display: inline-flex;
+  padding: 6px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  color: var(--blue);
+  background: var(--white);
+}
+
+.icon-button.delete:hover {
+  color: var(--red);
+}
+
+/* ----- Filters ----- */
+
+.filters {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.filter {
+  padding: 8px 0;
+  margin-bottom: -1px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+}
+
+.filter:hover {
+  color: var(--ink);
+}
+
+.filter.selected {
+  color: var(--ink);
+  border-bottom-color: var(--blue);
+}
+
+.count {
+  margin-left: 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ----- Tasks ----- */
+
+.tasks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--line);
+}
+
+.task-label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  cursor: pointer;
+}
+
+.task-label input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.description {
+  overflow-wrap: anywhere;
+}
+
+.task.done .description {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.actions {
+  display: flex;
+  gap: 2px;
+}
+
+.edit-form {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.empty {
+  margin: 0;
+  padding: 24px 0;
+  color: var(--muted);
+}
+
+/* ----- Phone ----- */
+
+@media (max-width: 480px) {
+  .page {
+    padding-top: 32px;
+  }
+
+  .header h1 {
+    font-size: 40px;
+  }
+
+  .edit-form {
+    flex-wrap: wrap;
+  }
+
+  .edit-form input {
+    flex-basis: 100%;
+  }
+}
